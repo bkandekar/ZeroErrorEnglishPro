@@ -455,6 +455,21 @@ const BOOKS = [
 ];
 
 // --- 2. DATA REPOSITORY: ARTICLES ---
+// --- SUPERPROFILE DIRECT-BUY LINKS ---
+// To add a new book: add one line below (book id : link). Every post, book popup and
+// book page that uses that book shows the button automatically. No other change needed.
+const SUPERPROFILE_BTN_LABEL = "Buy Direct on SuperProfile";
+const SUPERPROFILE_LINKS = {
+  2: "https://superprofile.bio/vp/master-english-tenses-with-confidence-",
+  3: "https://superprofile.bio/vp/mastering-direct---indirect-speech--rules--tricks---practice-questions"
+  // Sentence Improvement and Phrase Replacement (waiting for its book entry in BOOKS):
+  // https://superprofile.bio/vp/sentence-improvement-phrase-replacement
+};
+function superProfileBtn(book, sizeClass) {
+  if (!book || !SUPERPROFILE_LINKS[book.id]) return "";
+  return '<a href="' + SUPERPROFILE_LINKS[book.id] + '" target="_blank" rel="noopener noreferrer" class="btn ' + (sizeClass || "") + '" style="background:#FFFFFF;color:#0B1F3A;border:2px solid #C9A227;font-weight:700;">' + SUPERPROFILE_BTN_LABEL + '</a>';
+}
+
 const ARTICLES = [
   {
     slug: "subject-verb-agreement-exam-rules",
@@ -18886,6 +18901,7 @@ function openBookModal(bookSlug) {
         <span>Buy on Amazon KDP</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
       </a>
+      ${superProfileBtn(book, "btn-lg")}
       <a href="#book/${book.slug}" onclick="closeModals()" class="btn btn-secondary btn-lg" style="flex: 1 1 180px;">
         <span>Full Landing Page &rarr;</span>
       </a>
@@ -19160,6 +19176,7 @@ function renderPost(slug) {
           <p style="font-size: 13px; color: #CBD5E1; margin-bottom: 16px; line-height: 1.6;">${companionBook.transformation}</p>
           <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
             <a href="${companionBook.amazonUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-accent">Buy on Amazon KDP</a>
+            ${superProfileBtn(companionBook)}
             <a href="#book/${companionBook.slug}" class="btn btn-secondary" style="background: rgba(255,255,255,0.1); color: #FFFFFF; border-color: rgba(255,255,255,0.2);">Explore Book Overview</a>
           </div>
         </div>
@@ -19245,6 +19262,7 @@ function renderBookDetail(slug) {
           <span>Buy on Amazon KDP (Kindle &amp; Paperback)</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
         </a>
+        ${superProfileBtn(book, "btn-lg")}
       </div>
 
       <!-- Syllabus & Units -->
