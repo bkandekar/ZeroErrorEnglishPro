@@ -21,6 +21,11 @@
  *    automatically from index.html, so nothing to edit here).
  *  - Replaces the old Advanced Punctuation Amazon link inside post
  *    bodies with the single correct link (see LINK_FIXES below).
+ *
+ * UPDATE (Dec 2026):
+ *  - Adds the "Buy Direct on SuperProfile" button to the companion
+ *    eBook box. Links are read automatically from SUPERPROFILE_LINKS
+ *    in script.js, so nothing to edit here.
  * ----------------------------------------------------------------
  */
 const fs = require("fs");
@@ -151,6 +156,22 @@ const BOOKS = extractArray("BOOKS", scriptSrc);
 
 console.log(`Loaded ${ARTICLES.length} articles and ${BOOKS.length} books from script.js`);
 
+// ---- SuperProfile direct-buy links (read from script.js) ----
+// If the block is missing or broken, pages are still built, just without the button.
+let SUPERPROFILE_LINKS = {};
+let SUPERPROFILE_BTN_LABEL = "Buy Direct on SuperProfile";
+try {
+  const lm = /const SUPERPROFILE_LINKS = (\{[\s\S]*?\n\});/.exec(scriptSrc);
+  if (lm) {
+    SUPERPROFILE_LINKS = require("vm").runInNewContext("(" + lm[1] + ")", {});
+  }
+  const bm = /const SUPERPROFILE_BTN_LABEL = "([^"]*)";/.exec(scriptSrc);
+  if (bm) SUPERPROFILE_BTN_LABEL = bm[1];
+} catch (e) {
+  console.warn("WARNING: could not read SUPERPROFILE_LINKS from script.js:", e.message);
+}
+console.log("SuperProfile links found:", Object.keys(SUPERPROFILE_LINKS).length);
+
 // ---- 2. Load the site's own CSS variables aren't needed here —
 //         we just link to the real stylesheet so styling matches ----
 
@@ -171,6 +192,11 @@ function renderPage(article) {
   const canonical = `${SITE_URL}/blog/${article.slug}/`;
   const bodyHtml = applyLinkFixes(article.body);
 
+  const spUrl = companionBook ? SUPERPROFILE_LINKS[companionBook.id] : "";
+  const spBtn = spUrl
+    ? `<a href="${spUrl}" target="_blank" rel="noopener noreferrer" class="btn" style="background:#FFFFFF;color:#0B1F3A;border:2px solid #C9A227;font-weight:700;">${SUPERPROFILE_BTN_LABEL}</a>`
+    : "";
+
   const companionHtml = companionBook
     ? `
         <div style="padding: 28px; border-radius: var(--radius-xl); background: linear-gradient(135deg, #0F1B33, #16264A); color: #FFFFFF; border: 2px solid var(--color-accent); box-shadow: var(--shadow-lg); margin-top: 40px;">
@@ -179,6 +205,7 @@ function renderPage(article) {
           <p style="font-size: 13px; color: #CBD5E1; margin-bottom: 16px; line-height: 1.6;">${companionBook.transformation || ""}</p>
           <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
             <a href="${applyLinkFixes(companionBook.amazonUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-accent">Buy on Amazon KDP</a>
+            ${spBtn}
             <a href="${SITE_URL}/#book/${companionBook.slug}" class="btn btn-secondary" style="background: rgba(255,255,255,0.1); color: #FFFFFF; border-color: rgba(255,255,255,0.2);">Explore Book Overview</a>
           </div>
         </div>`
