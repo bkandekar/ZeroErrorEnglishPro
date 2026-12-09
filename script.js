@@ -19280,7 +19280,7 @@ function renderPost(slug) {
       </div>
 
       <!-- Article Body -->
-      <div style="font-size: 15px; line-height: 1.75; color: var(--text-primary); margin-bottom: 48px;">
+      <div class="post-body" style="font-size: 15px; line-height: 1.75; color: var(--text-primary); margin-bottom: 48px;">
         ${article.body}
       </div>
 
@@ -20161,7 +20161,28 @@ function handleHashChange() {
 }
 
 // --- 10. GLOBAL EVENT INITIALIZERS ---
+// --- Internal link colour inside blog posts (clearly visible, light and dark theme) ---
+function injectPostLinkStyles() {
+  if (document.getElementById("post-link-styles")) return;
+  const st = document.createElement("style");
+  st.id = "post-link-styles";
+  st.textContent = `.post-body a[href^="#post/"]:not(.btn),
+.post-body a[href*="/ZeroErrorEnglishPro/blog/"]:not(.btn),
+.post-body a[href*="#book/"]:not(.btn){color:#1D4ED8 !important;font-weight:600;text-decoration:underline !important;text-decoration-thickness:1.5px;text-underline-offset:3px;}
+.post-body a[href^="#post/"]:not(.btn):hover,
+.post-body a[href*="/ZeroErrorEnglishPro/blog/"]:not(.btn):hover,
+.post-body a[href*="#book/"]:not(.btn):hover{color:#B45309 !important;}
+html.dark .post-body a[href^="#post/"]:not(.btn),
+html.dark .post-body a[href*="/ZeroErrorEnglishPro/blog/"]:not(.btn),
+html.dark .post-body a[href*="#book/"]:not(.btn){color:#7DB3FF !important;}
+html.dark .post-body a[href^="#post/"]:not(.btn):hover,
+html.dark .post-body a[href*="/ZeroErrorEnglishPro/blog/"]:not(.btn):hover,
+html.dark .post-body a[href*="#book/"]:not(.btn):hover{color:#F5C542 !important;}`;
+  document.head.appendChild(st);
+}
+
 function initApp() {
+  injectPostLinkStyles();
   initTheme();
 
   // Event Listeners
