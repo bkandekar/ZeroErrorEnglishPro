@@ -890,6 +890,21 @@ console.log(
 );
 
 // ==================================================
+// 11B. SHOW MARKDOWN POSTS IN THE WEBSITE BLOG LIST
+// script.js reads window.ZEE_EXTRA and adds these posts.
+// ==================================================
+
+writeFile(
+  path.join(ROOT, "cms-posts.js"),
+  "// Auto-generated. Do not edit.\n" +
+  "window.ZEE_EXTRA = (window.ZEE_EXTRA || []).concat(" +
+  JSON.stringify(CMS_ARTICLES, null, 2) +
+  ");\n"
+);
+
+console.log(`cms-posts.js: ${CMS_ARTICLES.length} posts`);
+
+// ==================================================
 // 12. GITHUB PAGES CONFIGURATION
 // ==================================================
 
