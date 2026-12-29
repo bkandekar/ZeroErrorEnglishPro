@@ -450,6 +450,24 @@ function isValidDate(value) {
   );
 }
 
+// Navy/Gold design for Markdown posts. It travels with the post body,
+// so it works on the static page and inside the website blog view.
+const MD_STYLE = `<style>
+.md-post h2{color:#0B1F3A;border-bottom:3px solid #C9A227;padding-bottom:4px;margin:34px 0 14px}
+.md-post h3{color:#0B1F3A;margin:22px 0 10px}
+.md-post p,.md-post ul,.md-post ol{margin:0 0 16px}
+.md-post ul,.md-post ol{padding-left:22px}
+.md-post ul{list-style:disc}
+.md-post ol{list-style:decimal}
+.md-post img{max-width:100%;height:auto;border-radius:8px}
+.md-post table{display:block;overflow-x:auto;border-collapse:collapse;margin:16px 0}
+.md-post th{background:#0B1F3A;color:#fff;text-align:left}
+.md-post th,.md-post td{border:1px solid #d9d4c0;padding:8px 12px;vertical-align:top}
+.md-post blockquote{border-left:5px solid #C9A227;background:rgba(201,162,39,.10);margin:16px 0;padding:12px 16px;border-radius:4px}
+.md-post blockquote p{margin:0}
+html.dark .md-post h2,html.dark .md-post h3{color:#F5C542}
+</style>`;
+
 // ==================================================
 // 7. LOAD CMS MARKDOWN ARTICLES
 // ==================================================
@@ -565,7 +583,9 @@ function loadCmsArticles() {
       ),
       bookId,
       formula: String(data.formula || ""),
-      body: md.render(parsed.content || "")
+      body:
+        MD_STYLE +
+        `<div class="md-post">${md.render(parsed.content || "")}</div>`
     });
 
     console.log(
@@ -669,6 +689,26 @@ function renderPage(article) {
       </div>`
     : "";
 
+  // Social share image and Article structured data.
+  const imageMatch = bodyHtml.match(/<img[^>]+src="(https:[^"]+)"/);
+  const image = imageMatch ? imageMatch[1] : "";
+
+  const jsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.description,
+    datePublished: article.publishDate || undefined,
+    image: image || undefined,
+    author: { "@type": "Person", name: "Balu Kandekar" },
+    mainEntityOfPage: canonical
+  }).replace(/</g, "\\u003c");
+
+  const imageMeta = image
+    ? `<meta property="og:image" content="${image}" />
+  <meta name="twitter:image" content="${image}" />`
+    : "";
+
   return `<!doctype html>
 <html lang="en" data-theme="light">
 <head>
@@ -689,6 +729,10 @@ function renderPage(article) {
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${escapeAttr(article.title)}" />
   <meta name="twitter:description" content="${escapeAttr(article.description)}" />
+
+  ${imageMeta}
+
+  <script type="application/ld+json">${jsonLd}</script>
 
   ${GA_SNIPPET}
 
