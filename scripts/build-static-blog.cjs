@@ -1,29 +1,21 @@
 
 /**
- * build-static-blog.cjs
- * ----------------------------------------------------------------
- * Generates crawlable static HTML pages for:
+ * ZEROERROR ENGLISH PRO
+ * Static Blog Builder
+ *
+ * Sources:
  * 1. Legacy articles from script.js
- * 2. New Markdown articles from content/posts/
+ * 2. Markdown articles from content/posts/
  *
  * Output:
  * blog/<slug>/index.html
  *
- * Scheduled publishing:
+ * Publishing:
  * - draft: never published
- * - scheduled: published automatically on/after publishDate
+ * - scheduled: published on/after publishDate
  * - published: published on/after publishDate
  *
- * Date timezone: Asia/Kolkata (IST)
- *
- * Also preserves:
- * - Existing ARTICLES and BOOKS
- * - Amazon KDP links
- * - SuperProfile direct-buy links
- * - GA4 analytics
- * - SEO metadata
- * - Sitemap generation
- * - GitHub Pages .nojekyll
+ * Timezone: Asia/Kolkata
  *
  * Required packages:
  * gray-matter
@@ -31,14 +23,35 @@
  *
  * Run:
  * node scripts/build-static-blog.cjs
- * ----------------------------------------------------------------
  */
+
+"use strict";
 
 const fs = require("fs");
 const path = require("path");
+const vm = require("vm");
 
 const matter = require("gray-matter");
 const MarkdownIt = require("markdown-it");
+
+// ==================================================
+// 1. CONFIGURATION
+// ==================================================
+
+const ROOT = path.resolve(__dirname, "..");
+
+const SITE_URL =
+  "https://bkandekar.github.io/ZeroErrorEnglishPro";
+
+const POSTS_DIR = path.join(ROOT, "content", "posts");
+const BLOG_DIR = path.join(ROOT, "blog");
+
+const LINK_FIXES = [
+  [
+    "https://amzn.to/4irsiSu",
+    "https://amzn.to/4yXLKMo"
+  ]
+];
 
 const md = new MarkdownIt({
   html: false,
@@ -46,286 +59,353 @@ const md = new MarkdownIt({
   typographer: true
 });
 
-const ROOT = path.resolve(__dirname, "..");
-const SITE_URL = "https://bkandekar.github.io/ZeroErrorEnglishPro";
+// ==================================================
+// 2. GENERAL HELPERS
+// ==================================================
 
-// ---- Amazon link fixes applied to every post body ----
+function readFile(filePath) {
+  return fs.readFileSync(filePath, "utf8");
+}
 
-const LINK_FIXES = [
-  ["https://amzn.to/4irsiSu", "https://amzn.to/4yXLKMo"],
-];
+function writeFile(filePath, content) {
+  fs.mkdirSync(path.dirname(filePath), {
+    recursive: true
+  });
 
-// ---- GA4: read Measurement ID from index.html ----
+  fs.writeFileSync(filePath, content, "utf8");
+}
+
+function escapeAttr(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function applyLinkFixes(value) {
+  let output = String(value ?? "");
+
+  for (const [oldLink, newLink] of LINK_FIXES) {
+    output = output.split(oldLink).join(newLink);
+  }
+
+  return output;
+}
+
+// ==================================================
+// 3. GOOGLE ANALYTICS
+// ==================================================
 
 let GA_ID = "";
 
 try {
-  const indexSrc = fs.readFileSync(
-    path.join(ROOT, "index.html"),
-    "utf8"
-  );
+  const indexPath = path.join(ROOT, "index.html");
+  const indexHtml = readFile(indexPath);
 
-  const m = indexSrc.match(
+  const match = indexHtml.match(
     /googletagmanager\.com\/gtag\/js\?id=(G-[A-Z0-9]+)/
   );
 
-  if (m) GA_ID = m[1];
-
-} catch (e) {
-  console.warn("WARNING: Could not read index.html:", e.message);
-}
-
-if (GA_ID) {
-  console.log("GA4 ID found in index.html:", GA_ID);
-} else {
+  if (match) {
+    GA_ID = match[1];
+  }
+} catch (error) {
   console.warn(
-    "WARNING: GA4 ID not found. Static pages will have NO analytics tag."
+    "WARNING: Could not read index.html:",
+    error.message
   );
 }
 
 const GA_SNIPPET = GA_ID
-  ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', '${GA_ID}');
-    </script>`
+  ? `
+<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_ID}');
+</script>`
   : "";
 
-// ---- 1. Read script.js ----
-
-const scriptSrc = fs.readFileSync(
-  path.join(ROOT, "script.js"),
-  "utf8"
+console.log(
+  GA_ID
+    ? `GA4 ID found: ${GA_ID}`
+    : "WARNING: GA4 ID not found."
 );
 
-// ---- String-aware scanner ----
+// ==================================================
+// 4. READ LEGACY DATA FROM script.js
+// ==================================================
 
-function skipString(src, i) {
-  const q = src[i];
-  i++;
+const scriptPath = path.join(ROOT, "script.js");
+const scriptSrc = readFile(scriptPath);
 
-  while (i < src.length) {
-    if (src[i] === "\\") {
-      i += 2;
+// Skip quoted JavaScript strings.
+
+function skipString(src, index) {
+  const quote = src[index];
+  index++;
+
+  while (index < src.length) {
+    if (src[index] === "\\") {
+      index += 2;
       continue;
     }
 
-    if (src[i] === q) return i + 1;
+    if (src[index] === quote) {
+      return index + 1;
+    }
 
-    i++;
+    index++;
   }
 
-  return i;
+  return index;
 }
 
-function skipTemplate(src, i) {
-  i++;
+// Skip template literals.
 
-  while (i < src.length) {
-    const c = src[i];
+function skipTemplate(src, index) {
+  index++;
 
-    if (c === "\\") {
-      i += 2;
+  while (index < src.length) {
+    const char = src[index];
+
+    if (char === "\\") {
+      index += 2;
       continue;
     }
 
-    if (c === "`") return i + 1;
+    if (char === "`") {
+      return index + 1;
+    }
 
-    if (c === "$" && src[i + 1] === "{") {
-      i = skipExpr(src, i + 2);
+    if (char === "$" && src[index + 1] === "{") {
+      index = skipExpression(src, index + 2);
       continue;
     }
 
-    i++;
+    index++;
   }
 
-  return i;
+  return index;
 }
 
-function skipExpr(src, i) {
+// Skip template literal expressions.
+
+function skipExpression(src, index) {
   let depth = 1;
 
-  while (i < src.length) {
-    const c = src[i];
+  while (index < src.length) {
+    const char = src[index];
 
-    if (c === "'" || c === '"') {
-      i = skipString(src, i);
+    if (char === "'" || char === '"') {
+      index = skipString(src, index);
       continue;
     }
 
-    if (c === "`") {
-      i = skipTemplate(src, i);
+    if (char === "`") {
+      index = skipTemplate(src, index);
       continue;
     }
 
-    if (c === "{") depth++;
-
-    else if (c === "}") {
+    if (char === "{") {
+      depth++;
+    } else if (char === "}") {
       depth--;
-      if (depth === 0) return i + 1;
+
+      if (depth === 0) {
+        return index + 1;
+      }
     }
 
-    i++;
+    index++;
   }
 
-  return i;
+  return index;
 }
+
+// Find the closing bracket of an array.
 
 function findArrayEnd(src, start) {
   let depth = 0;
-  let i = start;
+  let index = start;
 
-  while (i < src.length) {
-    const c = src[i];
-    const n = src[i + 1];
+  while (index < src.length) {
+    const char = src[index];
+    const next = src[index + 1];
 
-    if (c === "/" && n === "/") {
-      const j = src.indexOf("\n", i);
-      i = j === -1 ? src.length : j;
+    // Single-line comment.
+    if (char === "/" && next === "/") {
+      const end = src.indexOf("\n", index);
+      index = end === -1 ? src.length : end;
       continue;
     }
 
-    if (c === "/" && n === "*") {
-      const j = src.indexOf("*/", i + 2);
-      i = j === -1 ? src.length : j + 2;
+    // Multi-line comment.
+    if (char === "/" && next === "*") {
+      const end = src.indexOf("*/", index + 2);
+      index = end === -1 ? src.length : end + 2;
       continue;
     }
 
-    if (c === "'" || c === '"') {
-      i = skipString(src, i);
+    if (char === "'" || char === '"') {
+      index = skipString(src, index);
       continue;
     }
 
-    if (c === "`") {
-      i = skipTemplate(src, i);
+    if (char === "`") {
+      index = skipTemplate(src, index);
       continue;
     }
 
-    if (c === "[") depth++;
-
-    else if (c === "]") {
+    if (char === "[") {
+      depth++;
+    } else if (char === "]") {
       depth--;
-      if (depth === 0) return i + 1;
+
+      if (depth === 0) {
+        return index + 1;
+      }
     }
 
-    i++;
+    index++;
   }
 
   return -1;
 }
 
-function extractArray(varName, src) {
-  const startMarker = `const ${varName} = [`;
-  const startIdx = src.indexOf(startMarker);
+// Extract an array from script.js.
 
-  if (startIdx === -1) {
-    throw new Error(`Could not find ${varName} in script.js`);
-  }
+function extractArray(variableName, source) {
+  const marker = `const ${variableName} = [`;
+  const markerIndex = source.indexOf(marker);
 
-  const arrStart = startIdx + startMarker.length - 1;
-  const arrEnd = findArrayEnd(src, arrStart);
-
-  if (arrEnd === -1) {
+  if (markerIndex === -1) {
     throw new Error(
-      `Could not find the end of ${varName} in script.js`
+      `Could not find ${variableName} in script.js`
     );
   }
 
-  const arrText = src.slice(arrStart, arrEnd);
-  const startLine = src.slice(0, arrStart).split("\n").length - 1;
+  const arrayStart = markerIndex + marker.length - 1;
+  const arrayEnd = findArrayEnd(source, arrayStart);
+
+  if (arrayEnd === -1) {
+    throw new Error(
+      `Could not find the end of ${variableName}`
+    );
+  }
+
+  const arrayText = source.slice(arrayStart, arrayEnd);
+
+  const startLine =
+    source.slice(0, arrayStart).split("\n").length - 1;
 
   try {
-    const vm = require("vm");
-
-    const script = new vm.Script(
-      "(" + arrText + ")",
+    const compiled = new vm.Script(
+      `(${arrayText})`,
       {
         filename: "script.js",
         lineOffset: startLine
       }
     );
 
-    return script.runInNewContext({});
-
-  } catch (err) {
-    const m = /script\.js:(\d+)/.exec(
-      String(err.stack || "")
-    );
-
+    return compiled.runInNewContext({});
+  } catch (error) {
     console.error(
-      `ERROR while reading ${varName}: ${err.message}`
+      `Error reading ${variableName}:`,
+      error.message
     );
 
-    if (m) {
-      const bad = parseInt(m[1], 10);
-      const lines = src.split("\n");
+    const match = /script\.js:(\d+)/.exec(
+      String(error.stack || "")
+    );
 
-      console.error(`Problem near script.js line ${bad}:`);
+    if (match) {
+      const lineNumber = Number(match[1]);
+      const lines = source.split("\n");
+
+      console.error(`Problem near line ${lineNumber}:`);
 
       for (
-        let k = Math.max(1, bad - 3);
-        k <= Math.min(lines.length, bad + 3);
-        k++
+        let line = Math.max(1, lineNumber - 3);
+        line <= Math.min(lines.length, lineNumber + 3);
+        line++
       ) {
         console.error(
-          `${k === bad ? ">>" : "  "} ${k}: ${lines[k - 1].slice(0, 200)}`
+          `${line === lineNumber ? ">>" : "  "} ${line}: ${lines[line - 1]}`
         );
       }
     }
 
-    throw err;
+    throw error;
   }
 }
 
-// ---- 2. Load legacy ARTICLES and BOOKS ----
+// Load existing articles and books.
 
-const LEGACY_ARTICLES = extractArray("ARTICLES", scriptSrc);
-const BOOKS = extractArray("BOOKS", scriptSrc);
-
-console.log(
-  `Loaded ${LEGACY_ARTICLES.length} legacy articles and ${BOOKS.length} books.`
+const LEGACY_ARTICLES = extractArray(
+  "ARTICLES",
+  scriptSrc
 );
 
-// ---- 3. SuperProfile direct-buy links ----
+const BOOKS = extractArray(
+  "BOOKS",
+  scriptSrc
+);
+
+console.log(
+  `Legacy articles: ${LEGACY_ARTICLES.length}`
+);
+
+console.log(
+  `Books loaded: ${BOOKS.length}`
+);
+
+// ==================================================
+// 5. SUPERPROFILE LINKS
+// ==================================================
 
 let SUPERPROFILE_LINKS = {};
-let SUPERPROFILE_BTN_LABEL = "Buy Direct on SuperProfile";
+
+let SUPERPROFILE_BTN_LABEL =
+  "Buy Direct on SuperProfile";
 
 try {
-  const lm = /const SUPERPROFILE_LINKS = (\{[\s\S]*?\n\});/.exec(
-    scriptSrc
+  const linkMatch = scriptSrc.match(
+    /const SUPERPROFILE_LINKS = (\{[\s\S]*?\n\});/
   );
 
-  if (lm) {
-    SUPERPROFILE_LINKS = require("vm").runInNewContext(
-      "(" + lm[1] + ")",
-      {}
-    );
+  if (linkMatch) {
+    SUPERPROFILE_LINKS = new vm.Script(
+      `(${linkMatch[1]})`
+    ).runInNewContext({});
   }
 
-  const bm = /const SUPERPROFILE_BTN_LABEL = "([^"]*)";/.exec(
-    scriptSrc
+  const labelMatch = scriptSrc.match(
+    /const SUPERPROFILE_BTN_LABEL = "([^"]*)";/
   );
 
-  if (bm) {
-    SUPERPROFILE_BTN_LABEL = bm[1];
+  if (labelMatch) {
+    SUPERPROFILE_BTN_LABEL = labelMatch[1];
   }
-
-} catch (e) {
+} catch (error) {
   console.warn(
-    "WARNING: Could not read SUPERPROFILE_LINKS:",
-    e.message
+    "WARNING: Could not read SuperProfile links:",
+    error.message
   );
 }
 
 console.log(
-  "SuperProfile links found:",
+  "SuperProfile links:",
   Object.keys(SUPERPROFILE_LINKS).length
 );
 
-// ---- 4. India timezone date ----
+// ==================================================
+// 6. INDIA DATE AND VALIDATION
+// ==================================================
 
 function getIndiaDate() {
   const parts = new Intl.DateTimeFormat("en-CA", {
@@ -346,22 +426,36 @@ function getIndiaDate() {
   return `${values.year}-${values.month}-${values.day}`;
 }
 
-// ---- 5. Normalize publication date ----
-
-function normalizePublishDate(value) {
-  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+function normalizeDate(value) {
+  if (
+    value instanceof Date &&
+    !Number.isNaN(value.getTime())
+  ) {
     return value.toISOString().slice(0, 10);
   }
 
   return String(value || "").trim().slice(0, 10);
 }
 
-// ---- 6. Load CMS Markdown articles ----
+function isValidDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    return false;
+  }
+
+  const date = new Date(`${value}T00:00:00Z`);
+
+  return (
+    !Number.isNaN(date.getTime()) &&
+    date.toISOString().slice(0, 10) === value
+  );
+}
+
+// ==================================================
+// 7. LOAD CMS MARKDOWN ARTICLES
+// ==================================================
 
 function loadCmsArticles() {
-  const postsDir = path.join(ROOT, "content", "posts");
-
-  if (!fs.existsSync(postsDir)) {
+  if (!fs.existsSync(POSTS_DIR)) {
     console.log(
       "CMS posts folder not found. Using legacy articles only."
     );
@@ -371,80 +465,71 @@ function loadCmsArticles() {
 
   const today = getIndiaDate();
 
-  console.log("India publication date:", today);
-
-  const files = fs.readdirSync(postsDir)
+  const files = fs.readdirSync(POSTS_DIR)
     .filter(file => file.toLowerCase().endsWith(".md"))
     .sort();
 
   const articles = [];
   const cmsSlugs = new Set();
 
+  console.log("India publication date:", today);
+  console.log("CMS Markdown files:", files.length);
+
   for (const file of files) {
-    const fullPath = path.join(postsDir, file);
+    const fullPath = path.join(POSTS_DIR, file);
 
-    const parsed = matter(
-      fs.readFileSync(fullPath, "utf8")
-    );
-
+    const parsed = matter(readFile(fullPath));
     const data = parsed.data || {};
 
     const slug = String(data.slug || "")
       .trim()
       .toLowerCase();
 
-    if (
-      !slug ||
-      !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)
-    ) {
-      throw new Error(`Invalid or missing slug in ${file}`);
-    }
-
-    if (cmsSlugs.has(slug)) {
-      throw new Error(`Duplicate CMS slug: ${slug}`);
-    }
-
-    cmsSlugs.add(slug);
-
-    if (!data.title || !data.description || !data.publishDate) {
-      throw new Error(
-        `Missing title, description or publishDate in ${file}`
-      );
-    }
-
-    const publishDate = normalizePublishDate(data.publishDate);
-
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(publishDate)) {
-      throw new Error(`Invalid publishDate in ${file}`);
-    }
-
-    const dateCheck = new Date(
-      `${publishDate}T00:00:00Z`
-    );
-
-    if (
-      Number.isNaN(dateCheck.getTime()) ||
-      dateCheck.toISOString().slice(0, 10) !== publishDate
-    ) {
-      throw new Error(
-        `Invalid calendar date in ${file}`
-      );
-    }
-
     const status = String(data.status || "")
       .trim()
       .toLowerCase();
 
-    if (!["draft", "published", "scheduled"].includes(status)) {
-      throw new Error(`Invalid status in ${file}`);
+    const publishDate = normalizeDate(data.publishDate);
+
+    // Validate slug.
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+      throw new Error(
+        `Invalid or missing slug in ${file}`
+      );
     }
 
-    // Draft posts are never published.
-    // Scheduled posts publish automatically when their date arrives.
-    // Published posts are also date-checked.
+    // Check duplicate CMS slugs.
+    if (cmsSlugs.has(slug)) {
+      throw new Error(
+        `Duplicate CMS slug: ${slug}`
+      );
+    }
 
+    cmsSlugs.add(slug);
+
+    // Validate required fields.
+    if (!data.title || !data.description) {
+      throw new Error(
+        `Missing title or description in ${file}`
+      );
+    }
+
+    if (!data.publishDate || !isValidDate(publishDate)) {
+      throw new Error(
+        `Invalid publishDate in ${file}`
+      );
+    }
+
+    // Validate status.
+    if (!["draft", "scheduled", "published"].includes(status)) {
+      throw new Error(
+        `Invalid status in ${file}`
+      );
+    }
+
+    // Determine publication eligibility.
     const isDue =
-      (status === "scheduled" || status === "published") &&
+      status !== "draft" &&
       publishDate <= today;
 
     if (!isDue) {
@@ -455,21 +540,29 @@ function loadCmsArticles() {
       continue;
     }
 
+    // Validate companion book ID.
     const bookId = Number(data.bookId || 0);
 
-    if (!Number.isFinite(bookId)) {
-      throw new Error(`Invalid bookId in ${file}`);
+    if (!Number.isFinite(bookId) || bookId < 0) {
+      throw new Error(
+        `Invalid bookId in ${file}`
+      );
     }
 
     articles.push({
       slug,
       title: String(data.title),
-      category: String(data.category || "English Grammar"),
-      publishDate,
-      status: "published",
       description: String(data.description),
-      readingTime: String(data.readingTime || "5 min read"),
-      difficulty: String(data.difficulty || "Intermediate"),
+      category: String(
+        data.category || "English Grammar"
+      ),
+      publishDate,
+      readingTime: String(
+        data.readingTime || "5 min read"
+      ),
+      difficulty: String(
+        data.difficulty || "Intermediate"
+      ),
       bookId,
       formula: String(data.formula || ""),
       body: md.render(parsed.content || "")
@@ -485,7 +578,9 @@ function loadCmsArticles() {
 
 const CMS_ARTICLES = loadCmsArticles();
 
-// ---- 7. Prevent duplicate article URLs ----
+// ==================================================
+// 8. COMBINE ARTICLES AND CHECK DUPLICATES
+// ==================================================
 
 const legacySlugs = new Set(
   LEGACY_ARTICLES.map(article => article.slug)
@@ -494,7 +589,7 @@ const legacySlugs = new Set(
 for (const article of CMS_ARTICLES) {
   if (legacySlugs.has(article.slug)) {
     throw new Error(
-      `Duplicate slug found in legacy and CMS articles: ${article.slug}`
+      `Duplicate slug in legacy and CMS: ${article.slug}`
     );
   }
 }
@@ -505,39 +600,16 @@ const ARTICLES = [
 ];
 
 console.log(
-  `Total articles: ${ARTICLES.length} ` +
-  `(${LEGACY_ARTICLES.length} legacy + ${CMS_ARTICLES.length} CMS due)`
+  `Total articles: ${ARTICLES.length}`
 );
 
-// ---- 8. HTML escaping ----
-
-function escapeAttr(str) {
-  return String(str ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
-}
-
-// ---- 9. Amazon link fixes ----
-
-function applyLinkFixes(html) {
-  let out = String(html ?? "");
-
-  for (const [oldLink, newLink] of LINK_FIXES) {
-    out = out.split(oldLink).join(newLink);
-  }
-
-  return out;
-}
-
-// ---- 10. Render static article page ----
+// ==================================================
+// 9. RENDER ARTICLE PAGE
+// ==================================================
 
 function renderPage(article) {
   const companionBook = BOOKS.find(
-    b => b.id === article.bookId
+    book => book.id === article.bookId
   );
 
   const canonical =
@@ -546,220 +618,233 @@ function renderPage(article) {
   const bodyHtml = applyLinkFixes(article.body);
 
   const spUrl = companionBook
-    ? (SUPERPROFILE_LINKS[companionBook.id] || "")
+    ? SUPERPROFILE_LINKS[companionBook.id] || ""
     : "";
 
-  const spBtn = spUrl
-    ? `<a href="${escapeAttr(spUrl)}" target="_blank" rel="noopener noreferrer" class="btn" style="background:#FFFFFF;color:#0B1F3A;border:2px solid #C9A227;font-weight:700;">${escapeAttr(SUPERPROFILE_BTN_LABEL)}</a>`
+  const spButton = spUrl
+    ? `
+      <a href="${escapeAttr(spUrl)}"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="btn"
+         style="background:#FFFFFF;color:#0B1F3A;border:2px solid #C9A227;font-weight:700;">
+        ${escapeAttr(SUPERPROFILE_BTN_LABEL)}
+      </a>`
     : "";
 
   const companionHtml = companionBook
     ? `
-        <div style="padding: 28px; border-radius: var(--radius-xl); background: linear-gradient(135deg, #0F1B33, #16264A); color: #FFFFFF; border: 2px solid var(--color-accent); box-shadow: var(--shadow-lg); margin-top: 40px;">
-          <span class="badge badge-accent" style="margin-bottom: 12px;">Recommended Companion eBook</span>
+      <div style="padding:28px;border-radius:var(--radius-xl);background:linear-gradient(135deg,#0F1B33,#16264A);color:#FFFFFF;border:2px solid var(--color-accent);box-shadow:var(--shadow-lg);margin-top:40px;">
 
-          <h3 style="font-size: 20px; color: #FFFFFF; margin-bottom: 8px;">
-            ${escapeAttr(companionBook.title)}
-          </h3>
+        <span class="badge badge-accent" style="margin-bottom:12px;">
+          Recommended Companion eBook
+        </span>
 
-          <p style="font-size: 13px; color: #CBD5E1; margin-bottom: 16px; line-height: 1.6;">
-            ${escapeAttr(companionBook.transformation || "")}
-          </p>
+        <h3 style="font-size:20px;color:#FFFFFF;margin-bottom:8px;">
+          ${escapeAttr(companionBook.title)}
+        </h3>
 
-          <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+        <p style="font-size:13px;color:#CBD5E1;margin-bottom:16px;line-height:1.6;">
+          ${escapeAttr(companionBook.transformation || "")}
+        </p>
 
-            <a href="${escapeAttr(applyLinkFixes(companionBook.amazonUrl || ""))}"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="btn btn-accent">
-               Buy on Amazon KDP
-            </a>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
 
-            ${spBtn}
+          <a href="${escapeAttr(applyLinkFixes(companionBook.amazonUrl || ""))}"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="btn btn-accent">
+            Buy on Amazon KDP
+          </a>
 
-            <a href="${SITE_URL}/#book/${escapeAttr(companionBook.slug)}"
-               class="btn btn-secondary"
-               style="background: rgba(255,255,255,0.1); color: #FFFFFF; border-color: rgba(255,255,255,0.2);">
-               Explore Book Overview
-            </a>
+          ${spButton}
 
-          </div>
-        </div>`
+          <a href="${SITE_URL}/#book/${escapeAttr(companionBook.slug)}"
+             class="btn btn-secondary"
+             style="background:rgba(255,255,255,0.1);color:#FFFFFF;border-color:rgba(255,255,255,0.2);">
+            Explore Book Overview
+          </a>
+
+        </div>
+      </div>`
     : "";
 
   return `<!doctype html>
 <html lang="en" data-theme="light">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>${escapeAttr(article.title)} | ZeroErrorEnglishPro</title>
+  <title>${escapeAttr(article.title)} | ZeroErrorEnglishPro</title>
 
-    <meta name="description" content="${escapeAttr(article.description)}" />
+  <meta name="description" content="${escapeAttr(article.description)}" />
 
-    <link rel="canonical" href="${escapeAttr(canonical)}" />
+  <link rel="canonical" href="${escapeAttr(canonical)}" />
 
-    <meta property="og:title" content="${escapeAttr(article.title)}" />
-    <meta property="og:description" content="${escapeAttr(article.description)}" />
-    <meta property="og:type" content="article" />
-    <meta property="og:url" content="${escapeAttr(canonical)}" />
+  <meta property="og:title" content="${escapeAttr(article.title)}" />
+  <meta property="og:description" content="${escapeAttr(article.description)}" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="${escapeAttr(canonical)}" />
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="${escapeAttr(article.title)}" />
-    <meta name="twitter:description" content="${escapeAttr(article.description)}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${escapeAttr(article.title)}" />
+  <meta name="twitter:description" content="${escapeAttr(article.description)}" />
 
-    ${GA_SNIPPET}
+  ${GA_SNIPPET}
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="${SITE_URL}/style.css" />
+  <link rel="stylesheet" href="${SITE_URL}/style.css" />
 
-    <style>
-      .post-body a[href^="#post/"]:not(.btn),
-      .post-body a[href*="/ZeroErrorEnglishPro/blog/"]:not(.btn),
-      .post-body a[href*="#book/"]:not(.btn) {
-        color:#1D4ED8 !important;
-        font-weight:600;
-        text-decoration:underline !important;
-        text-decoration-thickness:1.5px;
-        text-underline-offset:3px;
-      }
+  <style>
+    .post-body a[href^="#post/"]:not(.btn),
+    .post-body a[href*="/ZeroErrorEnglishPro/blog/"]:not(.btn),
+    .post-body a[href*="#book/"]:not(.btn) {
+      color:#1D4ED8 !important;
+      font-weight:600;
+      text-decoration:underline !important;
+      text-decoration-thickness:1.5px;
+      text-underline-offset:3px;
+    }
 
-      .post-body a[href^="#post/"]:not(.btn):hover,
-      .post-body a[href*="/ZeroErrorEnglishPro/blog/"]:not(.btn):hover,
-      .post-body a[href*="#book/"]:not(.btn):hover {
-        color:#B45309 !important;
-      }
+    .post-body a[href^="#post/"]:not(.btn):hover,
+    .post-body a[href*="/ZeroErrorEnglishPro/blog/"]:not(.btn):hover,
+    .post-body a[href*="#book/"]:not(.btn):hover {
+      color:#B45309 !important;
+    }
 
-      html.dark .post-body a[href^="#post/"]:not(.btn),
-      html.dark .post-body a[href*="/ZeroErrorEnglishPro/blog/"]:not(.btn),
-      html.dark .post-body a[href*="#book/"]:not(.btn) {
-        color:#7DB3FF !important;
-      }
+    html.dark .post-body a[href^="#post/"]:not(.btn),
+    html.dark .post-body a[href*="/ZeroErrorEnglishPro/blog/"]:not(.btn),
+    html.dark .post-body a[href*="#book/"]:not(.btn) {
+      color:#7DB3FF !important;
+    }
 
-      html.dark .post-body a[href^="#post/"]:not(.btn):hover,
-      html.dark .post-body a[href*="/ZeroErrorEnglishPro/blog/"]:not(.btn):hover,
-      html.dark .post-body a[href*="#book/"]:not(.btn):hover {
-        color:#F5C542 !important;
-      }
-    </style>
-  </head>
+    html.dark .post-body a[href^="#post/"]:not(.btn):hover,
+    html.dark .post-body a[href*="/ZeroErrorEnglishPro/blog/"]:not(.btn):hover,
+    html.dark .post-body a[href*="#book/"]:not(.btn):hover {
+      color:#F5C542 !important;
+    }
+  </style>
+</head>
 
-  <body>
+<body>
 
-    <header class="site-header">
-      <div class="container">
-        <div class="nav-container">
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-container">
 
-          <a href="${SITE_URL}/" class="brand-logo">
+        <a href="${SITE_URL}/" class="brand-logo">
 
-            <div class="logo-badge">ZE</div>
+          <div class="logo-badge">ZE</div>
 
-            <div>
-              <div class="brand-text">
-                <span>ZeroError<span class="brand-highlight">English</span></span>
-                <span class="brand-pro-tag">Pro</span>
-              </div>
-
-              <div class="brand-subtitle">
-                Competitive Exam Grammar Series
-              </div>
+          <div>
+            <div class="brand-text">
+              <span>ZeroError<span class="brand-highlight">English</span></span>
+              <span class="brand-pro-tag">Pro</span>
             </div>
 
-          </a>
+            <div class="brand-subtitle">
+              Competitive Exam Grammar Series
+            </div>
+          </div>
 
-        </div>
-      </div>
-    </header>
-
-    <article class="container section" style="max-width: 860px;">
-
-      <div style="margin-bottom: 24px;">
-        <a href="${SITE_URL}/#blog"
-           style="font-size: 13px; color: var(--color-primary); font-weight: 700;">
-          &larr; Back to all articles
         </a>
-      </div>
-
-      <div style="margin-bottom: 20px;">
-
-        <span class="badge badge-primary" style="margin-right: 8px;">
-          ${escapeAttr(article.category)}
-        </span>
-
-        <span class="badge badge-accent">
-          ${escapeAttr(article.readingTime)}
-        </span>
 
       </div>
+    </div>
+  </header>
 
-      <h1 style="font-size: clamp(28px, 4vw, 42px); margin-bottom: 20px;">
-        ${escapeAttr(article.title)}
-      </h1>
+  <article class="container section" style="max-width:860px;">
 
-      <p style="font-size: 16px; color: var(--text-secondary); margin-bottom: 28px; line-height: 1.65;">
-        ${escapeAttr(article.description)}
-      </p>
+    <div style="margin-bottom:24px;">
+      <a href="${SITE_URL}/#blog"
+         style="font-size:13px;color:var(--color-primary);font-weight:700;">
+        &larr; Back to all articles
+      </a>
+    </div>
 
-      <div style="padding: 16px 20px; border-radius: var(--radius-lg); background-color: var(--color-primary-subtle); border: 1px solid var(--color-primary-border); margin-bottom: 36px;">
+    <div style="margin-bottom:20px;">
 
-        <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--color-primary); margin-bottom: 4px;">
-          Core Governing Rule Formula:
-        </div>
+      <span class="badge badge-primary" style="margin-right:8px;">
+        ${escapeAttr(article.category)}
+      </span>
 
-        <div style="font-family: monospace; font-size: 14px; font-weight: 700; color: var(--color-primary);">
-          ${escapeAttr(article.formula || "")}
-        </div>
+      <span class="badge badge-accent">
+        ${escapeAttr(article.readingTime)}
+      </span>
 
+    </div>
+
+    <h1 style="font-size:clamp(28px,4vw,42px);margin-bottom:20px;">
+      ${escapeAttr(article.title)}
+    </h1>
+
+    <p style="font-size:16px;color:var(--text-secondary);margin-bottom:28px;line-height:1.65;">
+      ${escapeAttr(article.description)}
+    </p>
+
+    <div style="padding:16px 20px;border-radius:var(--radius-lg);background-color:var(--color-primary-subtle);border:1px solid var(--color-primary-border);margin-bottom:36px;">
+
+      <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--color-primary);margin-bottom:4px;">
+        Core Governing Rule Formula:
       </div>
 
-      <div class="post-body" style="font-size: 15px; line-height: 1.75; color: var(--text-primary); margin-bottom: 48px;">
-        ${bodyHtml}
+      <div style="font-family:monospace;font-size:14px;font-weight:700;color:var(--color-primary);">
+        ${escapeAttr(article.formula || "")}
       </div>
 
-      ${companionHtml}
+    </div>
 
-    </article>
+    <div class="post-body" style="font-size:15px;line-height:1.75;color:var(--text-primary);margin-bottom:48px;">
+      ${bodyHtml}
+    </div>
 
-    <footer class="container section" style="text-align:center; font-size: 13px; color: var(--text-secondary);">
+    ${companionHtml}
 
-      <a href="${SITE_URL}/">ZeroErrorEnglishPro</a>
-      — English Grammar Made Exam-Ready
+  </article>
 
-    </footer>
+  <footer class="container section" style="text-align:center;font-size:13px;color:var(--text-secondary);">
 
-  </body>
-</html>
-`;
+    <a href="${SITE_URL}/">ZeroErrorEnglishPro</a>
+    — English Grammar Made Exam-Ready
+
+  </footer>
+
+</body>
+</html>`;
 }
 
-// ---- 11. Generate static HTML pages ----
+// ==================================================
+// 10. GENERATE STATIC HTML PAGES
+// ==================================================
 
-const blogDir = path.join(ROOT, "blog");
-
-fs.mkdirSync(blogDir, { recursive: true });
+fs.mkdirSync(BLOG_DIR, {
+  recursive: true
+});
 
 for (const article of ARTICLES) {
-  const dir = path.join(blogDir, article.slug);
+  const outputPath = path.join(
+    BLOG_DIR,
+    article.slug,
+    "index.html"
+  );
 
-  fs.mkdirSync(dir, { recursive: true });
-
-  fs.writeFileSync(
-    path.join(dir, "index.html"),
-    renderPage(article),
-    "utf8"
+  writeFile(
+    outputPath,
+    renderPage(article)
   );
 
   console.log(
-    "Generated:",
-    `blog/${article.slug}/index.html`
+    `Generated: blog/${article.slug}/index.html`
   );
 }
 
-// ---- 12. Regenerate sitemap.xml ----
+// ==================================================
+// 11. GENERATE SITEMAP
+// ==================================================
 
 const urls = [
   {
@@ -767,21 +852,19 @@ const urls = [
     priority: "1.0",
     changefreq: "weekly"
   },
-
   {
     loc: `${SITE_URL}/#blog`,
     priority: "0.9",
     changefreq: "weekly"
   },
-
   {
     loc: `${SITE_URL}/#books`,
     priority: "0.8",
     changefreq: "monthly"
   },
 
-  ...ARTICLES.map(a => ({
-    loc: `${SITE_URL}/blog/${a.slug}/`,
+  ...ARTICLES.map(article => ({
+    loc: `${SITE_URL}/blog/${article.slug}/`,
     priority: "0.8",
     changefreq: "monthly"
   }))
@@ -789,50 +872,63 @@ const urls = [
 
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls
-  .map(u => `  <url>
-    <loc>${u.loc}</loc>
-    <changefreq>${u.changefreq}</changefreq>
-    <priority>${u.priority}</priority>
-  </url>`)
-  .join("\n")}
+${urls.map(url => `  <url>
+    <loc>${url.loc}</loc>
+    <changefreq>${url.changefreq}</changefreq>
+    <priority>${url.priority}</priority>
+  </url>`).join("\n")}
 </urlset>
 `;
 
-fs.writeFileSync(
+writeFile(
   path.join(ROOT, "sitemap.xml"),
-  sitemapXml,
-  "utf8"
+  sitemapXml
 );
 
 console.log(
-  "Regenerated sitemap.xml with",
-  urls.length,
-  "URLs"
+  `Sitemap generated: ${urls.length} URLs`
 );
 
-// ---- 13. Ensure GitHub Pages doesn't run Jekyll ----
+// ==================================================
+// 12. GITHUB PAGES CONFIGURATION
+// ==================================================
 
-fs.writeFileSync(
+writeFile(
   path.join(ROOT, ".nojekyll"),
-  "",
-  "utf8"
+  ""
 );
 
-console.log("Ensured: .nojekyll");
+console.log(".nojekyll ensured.");
 
-// ---- 14. Final summary ----
+// ==================================================
+// 13. FINAL BUILD SUMMARY
+// ==================================================
 
-console.log("\n======================================");
+console.log("\n====================================");
 console.log("STATIC BLOG BUILD COMPLETED");
-console.log("======================================");
+console.log("====================================");
 
 console.log("India date:", getIndiaDate());
-console.log("Legacy articles:", LEGACY_ARTICLES.length);
-console.log("CMS articles published:", CMS_ARTICLES.length);
-console.log("Books:", BOOKS.length);
-console.log("Total article pages:", ARTICLES.length);
 
 console.log(
-  "\nDone. Blog pages are available at /blog/<slug>/"
+  "Legacy articles:",
+  LEGACY_ARTICLES.length
 );
+
+console.log(
+  "CMS articles published:",
+  CMS_ARTICLES.length
+);
+
+console.log(
+  "Books:",
+  BOOKS.length
+);
+
+console.log(
+  "Total article pages:",
+  ARTICLES.length
+);
+
+console.log("\nDone. Blog pages:");
+console.log(`${SITE_URL}/blog/<slug>/`);
