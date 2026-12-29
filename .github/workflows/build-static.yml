@@ -31,7 +31,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A blog sitemap.xml .nojekyll
+        git add -A blog sitemap.xml .nojekyll cms-posts.js
           git diff --cached --quiet || git commit -m "Auto-generate static blog pages and sitemap"
           git pull --rebase
           git push
