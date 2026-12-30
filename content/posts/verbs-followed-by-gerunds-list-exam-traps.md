@@ -7,7 +7,7 @@ publishDate: "2026-12-29"
 category: "Gerunds and Infinitives"
 readingTime: "13 min read"
 difficulty: "Intermediate"
-bookId: 0
+bookId: 6
 formula: "Subject + enjoy / avoid / suggest and similar verbs + verb-ing"
 ---
 
@@ -352,6 +352,6 @@ Start today with the ten verbs in Group 1. Write one sentence for each, read the
 
 ## About the author
 
-**Balu Kandekar** is an English grammar teacher and competitive exam coach from Pune, with a MA in English and 22 years of teaching experience. For more than 15 of those years, he's coached aspirants preparing for exams such as SSC CGL, IBPS PO, RRB NTPC, UPSC and MPSC.
+**Balu Kandekar** is an English grammar teacher and competitive exam coach from Pune, with an MA in English and 22 years of teaching experience. For more than 15 of those years, he's coached aspirants preparing for exams such as SSC CGL, IBPS PO, RRB NTPC, UPSC and MPSC.
 
 He's also the author of 16+ books in the Fasttrack English Grammar and Zero Errors series. His approach is simple: understand the rule, spot the trap and practise until the right form feels natural. Through ZeroErrorEnglishPro, he helps students turn confusing grammar into scoring marks.
