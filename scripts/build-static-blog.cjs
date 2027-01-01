@@ -426,6 +426,25 @@ function getIndiaDate() {
   return `${values.year}-${values.month}-${values.day}`;
 }
 
+function getIndiaTime() {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23"
+  }).formatToParts(new Date());
+
+  const values = {};
+
+  for (const part of parts) {
+    if (part.type !== "literal") {
+      values[part.type] = part.value;
+    }
+  }
+
+  return `${values.hour}:${values.minute}`;
+}
+
 function normalizeDate(value) {
   if (
     value instanceof Date &&
@@ -482,6 +501,7 @@ function loadCmsArticles() {
   }
 
   const today = getIndiaDate();
+  const nowTime = getIndiaTime();
 
   const files = fs.readdirSync(POSTS_DIR)
     .filter(file => file.toLowerCase().endsWith(".md"))
@@ -546,9 +566,15 @@ function loadCmsArticles() {
     }
 
     // Determine publication eligibility.
+    const rawTime = String(data.publishTime || "").trim();
+    const publishTime = /^([01]\d|2[0-3]):[0-5]\d$/.test(rawTime)
+      ? rawTime
+      : "00:00";
+
     const isDue =
       status !== "draft" &&
-      publishDate <= today;
+      (publishDate < today ||
+        (publishDate === today && publishTime <= nowTime));
 
     if (!isDue) {
       console.log(
@@ -575,6 +601,7 @@ function loadCmsArticles() {
         data.category || "English Grammar"
       ),
       publishDate,
+      publishTime,
       readingTime: String(
         data.readingTime || "5 min read"
       ),
@@ -942,7 +969,16 @@ writeFile(
   path.join(ROOT, "cms-posts.js"),
   "// Auto-generated. Do not edit.\n" +
   "window.ZEE_EXTRA = (window.ZEE_EXTRA || []).concat(" +
-  JSON.stringify(CMS_ARTICLES, null, 2) +
+  JSON.stringify(
+    CMS_ARTICLES.map(({ publishTime, ...article }) => ({
+      ...article,
+      // Exact IST moment, so visitors in every country see the post
+      // at the same instant (no wait for their own midnight).
+      publishDate: `${article.publishDate}T${publishTime}:00+05:30`
+    })),
+    null,
+    2
+  ) +
   ");\n"
 );
 
