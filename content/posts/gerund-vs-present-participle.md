@@ -1,370 +1,791 @@
 ---
+
 title: "Gerund vs Present Participle: How to Tell the Two -ing Forms Apart in Exams"
-description: "Gerund vs present participle made simple: learn the noun test, exam traps, solved SSC CGL pattern questions and a 7-day plan to master -ing forms."
+description: "Learn the difference between gerund and present participle with simple grammar rules, identification tricks, common exam traps and solved SSC CGL practice questions."
 slug: "gerund-vs-present-participle"
 status: "scheduled"
-publishDate: "2027-01-01"
-publishTime : "06:00"
-category: "Gerund vs Present Participle"
+publishDate: "2027-01-02"
+publishTime: "06:00"
+category: "English Grammar"
 readingTime: "13 min read"
 difficulty: "intermediate"
 bookId: 6
 featuredImage: "images/gerund-vs-present-participle.webp"
-formula: "An -ing form doing a noun's job is a gerund; one forming a continuous tense or describing something is a participle."
----
+formula: "An -ing form functioning as a noun is traditionally called a gerund; one functioning as an adjective or as part of a continuous verb phrase is a present participle."
 
-Gerund vs present participle comes down to one question: what job is the -ing word doing? If it works as a noun, it's a **gerund**. If it describes a noun or pronoun, or helps form a continuous tense, it's a **present participle**.
+Gerund vs Present Participle: How to Tell the Two -ing Forms Apart in Exams
 
-Look at these two sentences:
+Two English grammar sentences can contain exactly the same -ing form but perform completely different grammatical functions.
 
-- **Swimming** is good exercise. (Swimming is the name of an activity, so it's a gerund.)
-- The boy is **swimming**. (Swimming shows what the boy is doing, so it's a present participle.)
+Consider these examples:
 
-Same spelling, different job. So why do these two trouble so many students? Because we often look at the ending and forget to look at the sentence. In SSC CGL and Bank PO or Clerk English, that habit can cost you marks in error spotting and sentence improvement.
+- Swimming is good exercise.
+- The boy is swimming in the pool.
 
-Let's fix it with a method you can apply quickly.
+Both sentences contain the word swimming. However, its grammatical function is different.
 
-## In This Guide
+In the first sentence, swimming names an activity and functions as a noun. It is traditionally called a gerund.
 
-You'll learn:
+In the second sentence, swimming forms part of the present continuous verb phrase is swimming. It is a present participle.
 
-- what each -ing form does in a sentence
-- a step-by-step test to tell them apart
-- how gerunds, infinitives and participles differ
-- the traps that examiners can build around -ing words
-- how to solve exam pattern questions
-- a 7-day plan to make the method automatic
+This is the central difference between a gerund and a present participle. The spelling alone does not tell you the answer. You must identify the function of the -ing form in the sentence.
 
-## What the Topic Tests and Why Students Lose Marks
+This topic is important for students preparing for SSC CGL, SSC CHSL, Banking, Railway, MPSC and other competitive examinations, particularly in error spotting, sentence improvement and grammar-based questions.
 
-An exam question won't always ask you to name the -ing form. More often, it hides the idea inside an error. You may have to decide whether a sentence needs *meet* or *meeting*, whether an opening phrase matches its subject, or whether *being* has been used correctly.
+In This Guide
 
-So this topic really tests three skills:
+You will learn:
 
-1. Can you identify the job of a word?
-2. Can you choose the correct verb form after another word?
-3. Can you see who is performing the action in an -ing phrase?
+- What a gerund is and how it functions.
+- What a present participle is and where it is used.
+- The difference between gerunds, infinitives and participles.
+- Six practical steps to identify -ing forms.
+- Common examination traps and grammatical errors.
+- Solved SSC CGL and Banking pattern questions.
+- A seven-day practice plan to improve accuracy.
 
-Students usually lose marks for a few clear reasons.
+What the Topic Tests and Why Students Lose Marks
 
-**They judge by the ending.** Every -ing word looks alike, so they call all of them participles. But *reading* can be a subject in one sentence and part of a verb in the next.
+Competitive examination questions do not always ask you to identify a gerund or participle directly. They may test whether you can recognise the correct grammatical structure.
 
-**They trust the word "is" too much.** In *She is singing*, singing is a participle. In *Her favourite activity is singing*, it's a gerund. The word *is* appears in both.
+For example:
 
-**They treat every "to" alike.** We say *I want to meet him*, but *I look forward to meeting him*. The first *to* belongs to an infinitive. The second is a preposition.
+- Whether meet or meeting is correct after a particular expression.
+- Whether an introductory participle phrase refers to the correct subject.
+- Whether a verb should be followed by a gerund or an infinitive.
+- Whether an -ing form is functioning as a noun or describing an action.
 
-**They read only the underlined part.** A phrase such as *Running for the bus* may look fine by itself. The problem appears when you check the subject that follows it.
+Students commonly lose marks for three reasons.
 
-The good news? Each of these mistakes has a simple check.
+1. Judging Only by the -ing Ending
 
-## Quick Summary: Gerund vs Present Participle
+Many learners assume that every word ending in -ing is a gerund or that every -ing form after a helping verb is a participle.
 
-A **gerund** is a verb form ending in -ing that works as a noun. A **present participle** is an -ing form that works like an adjective or helps to build a verb phrase.
+Both assumptions can lead to mistakes.
 
-| Point of difference | Gerund | Present participle |
-|---|---|---|
-| Main job | Names an activity | Describes or shows action |
-| Example | Reading helps me. | The girl reading there is Meena. |
-| Forms continuous tense? | No | Yes |
+2. Ignoring the Function of the Word
 
-### Where you'll find a gerund
+The same word can perform different grammatical functions in different sentences.
 
-- **As a subject:** *Walking* keeps him active.
-- **As an object:** She enjoys *painting*.
-- **As a complement:** His hobby is *gardening*. A complement here tells us what the subject is.
-- **After a preposition:** He is good at *drawing*.
+Compare:
 
-### Where you'll find a present participle
+- Reading improves vocabulary. (Gerund)
+- She is reading a newspaper. (Present participle)
 
-- **In a continuous tense:** They are *playing*.
-- **Before a noun:** Look at the *rising* sun.
-- **After a noun:** The man *standing* at the gate is my uncle.
-- **In an opening phrase:** *Seeing* the dog, the child stopped.
-- **After verbs like see and hear:** I heard someone *knocking*.
+3. Memorising Rules Without Understanding Examples
 
-### Gerund vs infinitive vs present participle
+Learning a list of verbs is useful, but students must also understand how those verbs are used in sentences.
 
-An infinitive is usually *to* plus the base verb, such as *to read*. It can also work as a noun, so don't confuse its job with its shape.
+For example, enjoy reading is correct, whereas enjoy to read is generally incorrect in standard English.
 
-| Form | Shape | Example |
-|---|---|---|
-| Gerund | verb + -ing | I enjoy reading. |
-| Infinitive | to + base verb | I want to read. |
-| Present participle | verb + -ing | I am reading. |
+Basic Concepts: What Is a Gerund?
 
-> **Memory line:** Gerund names, participle describes or continues, and the base form follows the infinitive marker *to*.
+A gerund is an -ing form of a verb that functions as a noun.
 
-## The Six-Step Method
+Although it behaves like a noun in the sentence, it retains some characteristics of a verb. For example, it can take an object or be modified by an adverb.
 
-You don't need all six checks for every sentence. Start at the top and stop when the answer is clear.
+1. Gerund as the Subject
 
-### Step 1: Check the Verb Phrase
+A gerund can function as the subject of a sentence.
 
-Look for *am, is, are, was, were, be* or *been* before the -ing word. If the two together show an action in progress, you've found a present participle.
+Examples:
 
-- The workers **are repairing** the road.
-- She **has been waiting** since noon.
+- Reading improves vocabulary.
+- Swimming is good for health.
+- Learning English requires regular practice.
+- Solving difficult questions takes patience.
 
-Now be careful. In *My main duty is repairing computers*, the duty isn't performing an action. *Repairing computers* tells us what the duty is. That makes *repairing* a gerund.
+In these sentences, reading, swimming, learning and solving function as subjects.
 
-| Wrong | Right |
-|---|---|
-| He is prepare for the exam. | He is preparing for the exam. |
-| They have been wait since morning. | They have been waiting since morning. |
+2. Gerund as the Object of a Verb
 
-> **Memory trick:** Is the subject doing it? Think participle. Is the subject being named as it? Think gerund.
+A gerund can function as the object of certain verbs.
 
-If continuous forms confuse you, revise these [tense rules for error spotting](https://bkandekar.github.io/ZeroErrorEnglishPro/blog/tense-errors-error-spotting-ssc-cgl/) along with this step.
+Examples:
 
-### Step 2: Apply the Noun Test
+- I enjoy reading novels.
+- She dislikes waiting.
+- They practise speaking English.
+- He avoided answering the question.
 
-Replace the -ing word, along with the words attached to it, with *it*, *this* or *something*. If the sentence still has a sound structure, the -ing phrase is probably doing a noun's job.
+The gerunds complete the meanings of the verbs enjoy, dislikes, practise and avoided.
 
-- I enjoy **cooking for my family**. → I enjoy **it**.
-- **Learning a language** takes patience. → **It** takes patience.
+3. Gerund After a Preposition
 
-Try the same with *The woman cooking there is my aunt*. *The woman it there is my aunt* makes no sense. Here, *cooking there* describes the woman.
+A gerund commonly follows a preposition.
 
-| Wrong | Right |
-|---|---|
-| He enjoys to play chess. | He enjoys playing chess. |
-| Learn new words need practice. | Learning new words needs practice. |
+Examples:
 
-> **Memory trick:** If **it** can take its seat, the -ing phrase is likely a gerund.
+- He left without saying goodbye.
+- She is interested in learning English.
+- They succeeded by working hard.
+- I am looking forward to meeting you.
 
-Notice *needs* in the second correction. A single gerund phrase as the subject takes a singular verb, even if it contains a plural noun. Two separate activities joined by *and* usually take a plural verb: *Singing and dancing are her hobbies*. You can practise this with these [subject-verb agreement shortcut rules](https://bkandekar.github.io/ZeroErrorEnglishPro/blog/subject-verb-agreement-tricks-shortcut-rules-10-seconds/).
+Important rule: When a verb follows a preposition, it generally takes the -ing form.
 
-### Step 3: Look for a Preposition
+4. Gerund as a Subject Complement
 
-When a verb comes directly after a preposition, use the gerund. Common prepositions include *in, on, at, of, for, from, about, without, before* and *after*.
+A gerund can also function as a subject complement.
 
-- She left without **saying** goodbye.
-- He is interested in **joining** a bank.
-- Wash your hands before **eating**.
+Examples:
 
-The word *to* needs extra attention. It is a preposition in expressions such as *look forward to, be used to, be accustomed to* and *object to*.
+- My favourite hobby is gardening.
+- Her main responsibility is teaching.
+- His greatest pleasure is reading.
 
-| Wrong | Right |
-|---|---|
-| He left without inform us. | He left without informing us. |
-| I am used to get up early. | I am used to getting up early. |
+In traditional school grammar, gardening, teaching and reading are treated as gerunds functioning as subject complements.
 
-> **Memory trick:** Preposition first, -ing next.
+What Is a Present Participle?
 
-Don't mix up *used to get* and *am used to getting*. The first talks about a past habit. The second means you're comfortable with something now. For more practice, see these [preposition error spotting rules](https://bkandekar.github.io/ZeroErrorEnglishPro/blog/preposition-error-spotting-ssc-cgl-bank-exams/).
+A present participle is an -ing form of a verb used as an adjective or as part of a continuous verb phrase.
 
-### Step 4: See Whether It Describes Something
+It does not function as a noun in the same way as a traditional gerund.
 
-Ask, "Which one?" or "What kind?" If the -ing word answers by describing a noun, it's generally a participle.
+1. Present Participle in Continuous Tenses
 
-- a **sleeping** child means a child who is sleeping
-- **boiling** water means water that is boiling
+A present participle combines with an appropriate form of the verb be to form continuous tenses.
 
-But some noun pairs work differently. A *sleeping bag* isn't a bag that sleeps. It's a bag for sleeping, so *sleeping* is a gerund used before a noun. The same applies to *walking stick*, *waiting room* and *swimming pool*.
+Examples:
 
-| Wrong | Right |
-|---|---|
-| The news was very excite. | The news was very exciting. |
-| The girl sit near the window is Riya. | The girl sitting near the window is Riya. |
+- She is writing a letter.
+- They are playing cricket.
+- He was preparing for the examination.
+- The students have been waiting for an hour.
 
-> **Memory trick:** "A noun that is doing it" suggests a participle. "A noun used for doing it" suggests a gerund.
+In these examples, writing, playing, preparing and waiting are present participles.
 
-### Step 5: Find the Doer in an Opening Phrase
+2. Present Participle as an Adjective
 
-A participle at the beginning of a sentence should normally refer to the subject that follows. If it doesn't, we get a **dangling participle**, which means the description has no proper word to attach to.
+A present participle can describe a noun or pronoun.
 
-Read this: *Reading the newspaper, the doorbell rang.* Was the doorbell reading the newspaper? Of course not.
+Examples:
 
-| Wrong | Right |
-|---|---|
-| Reading the newspaper, the doorbell rang. | While I was reading the newspaper, the doorbell rang. |
-| Entering the room, the lights were switched on. | Entering the room, she switched on the lights. |
+- The crying baby needs attention.
+- The boiling water is dangerous.
+- A running horse crossed the road.
+- The shining stars looked beautiful.
 
-> **Memory trick:** After the comma, ask, "Is this the doer?"
+The -ing forms describe the nouns baby, water, horse and stars.
 
-There are accepted exceptions. Expressions such as *generally speaking*, *considering the cost* and *judging by his tone* can stand without a matching doer.
+3. Present Participle in a Phrase After a Noun
 
-### Step 6: Check the Word Before the -ing Form
+Examples:
 
-Compare these:
+- The girl sitting near the window is my sister.
+- The students preparing for the examination are hardworking.
+- The man standing outside is our new teacher.
 
-- I saw **him running**.
-- I appreciate **his helping** us.
+The participial phrases provide additional information about the nouns.
 
-In the first, you saw a person, and *running* tells us what he was doing. It's a participle. In the second, you appreciate the act of helping. *His* shows whose act it was, so *helping* is a gerund.
+4. Present Participle at the Beginning of a Sentence
 
-Formal grammar prefers a possessive word, such as *my, his, their* or *Ravi's*, before a gerund when the action is the main idea. In everyday English, you'll also hear *I don't mind him coming*. In exams, check all the options and the other parts of the sentence before deciding.
+An introductory participle phrase can describe an action performed by the subject of the main clause.
 
-| Wrong | Right |
-|---|---|
-| I saw his crossing the road. | I saw him crossing the road. |
-| Him arriving late annoyed the manager. | His arriving late annoyed the manager. |
+Examples:
 
-> **Memory trick:** Watching the person? Use *him*. Judging the act? Think *his*.
+- Reading the newspaper, he drank his tea.
+- Entering the classroom, the teacher greeted the students.
+- Seeing the police officer, the thief ran away.
 
-If you want to study all three verb forms together, you can look at [Gerund vs Infinitive vs Present Participle](https://link.amazon/B04oGCCTZ).
+Important rule: The person or thing performing the action in the participle phrase should be the subject of the main clause.
 
-## Exam Traps to Watch
+Gerund vs Present Participle: Important Differences
 
-### Trap 1: "Being" without a proper subject
+The following table summarises the main distinction.
 
-*Being a Sunday, the office was closed* is faulty because the office wasn't a Sunday. Write *It being a Sunday, the office was closed*, or more simply, *As it was Sunday, the office was closed*.
+Feature| Gerund| Present Participle
+Traditional grammatical function| Noun| Adjective or part of a verb phrase
+Main use| Names an activity| Describes an action or noun
+As subject| Reading improves knowledge.| Not normally used as a noun subject in traditional grammar
+After a preposition| He left without speaking.| Not the usual pattern
+Continuous tense| No| She is speaking.
+After a perception verb| Can occur in other constructions| I saw him running.
 
-But *Being a doctor, she knew what to do* is correct. *She* is the doctor.
+Gerund vs Infinitive vs Present Participle
 
-### Trap 2: Verbs that take a gerund
+Students should also understand the difference between these three forms.
 
-Learn these together: *enjoy, avoid, finish, mind, suggest, practise, deny* and *keep*. We say *She suggested taking a taxi*, not *She suggested to take a taxi*.
+Form| Structure| Example
+Gerund| Verb + ing functioning as a noun| I enjoy reading.
+Infinitive| To + base verb| I want to read.
+Present participle| Verb + ing functioning as an adjective or part of a verb phrase| She is reading.
 
-### Trap 3: A change in meaning
+Remember that some verbs can take both a gerund and an infinitive, sometimes with a change in meaning.
 
-Some verbs can take either form, but the meaning changes.
+Six-Step Method to Identify Gerund and Present Participle
 
-| Sentence | Meaning |
-|---|---|
-| He stopped smoking. | He gave up or paused the activity. |
-| He stopped to smoke. | He paused something else in order to smoke. |
-| I remember locking the door. | I locked it and recall doing so. |
-| Remember to lock the door. | Don't forget this task. |
+Use this method when solving grammar questions in competitive examinations.
 
-### Trap 4: Stative verbs
+Step 1: Check Whether It Forms a Continuous Tense
 
-Stative verbs describe states such as knowledge, possession or belief. *I am knowing him* should be *I know him*. Still, some verbs change meaning. *I am having lunch* is correct because *having* means eating here.
+Look for helping verbs such as:
 
-### Trap 5: Words that only look like verb forms
+- Am
+- Is
+- Are
+- Was
+- Were
+- Has been
+- Have been
+- Had been
 
-*King*, *ring* and *morning* end in -ing, but they are ordinary nouns in common use. *Building* is also a plain noun in *a tall building*.
+Examples:
 
-## Five Solved Questions
+- He is preparing for the examination.
+- They are discussing the problem.
+- She has been working since morning.
 
-**SSC CGL exam pattern practice questions, written for practice.** Try each one before reading the answer.
+In these sentences, preparing, discussing and working are present participles.
 
-> **Question 1:** Find the part with an error.
->
-> (A) I am looking forward / (B) to meet your parents / (C) during the winter vacation. / (D) No error
+However, do not assume that every -ing form after a form of be is a present participle.
 
-**Answer: (B).** In *look forward to*, the word *to* is a preposition. It should be *to meeting your parents*.
+Compare:
 
-> **Question 2:** Improve the part in bold.
->
-> Walking across the field, **a snake bit him**.
->
-> (A) he was bitten by a snake
-> (B) a snake had bitten him
-> (C) biting him was a snake
-> (D) No improvement
+- She is dancing. (Present participle)
+- Her favourite activity is dancing. (Traditionally treated as a gerund)
 
-**Answer: (A).** The person was walking, so *he* must follow the opening phrase. The passive voice is useful here because it puts the correct subject first.
+Step 2: Check Whether It Performs a Noun's Function
 
-> **Question 3:** In which sentence is the -ing word a gerund?
->
-> (A) The crying child wanted milk.
-> (B) She was crying in the corner.
-> (C) Crying will not solve the problem.
-> (D) I heard the baby crying.
+Ask whether the -ing form functions as the subject or object of the sentence.
 
-**Answer: (C).** *Crying* is the subject and names an activity. In (A), it describes the child. In (B), it forms the past continuous. In (D), it tells us what the baby was doing.
+Examples:
 
-> **Question 4:** Improve the part in bold.
->
-> He avoids **travelling** at night.
->
-> (A) to travel
-> (B) travel
-> (C) from travelling
-> (D) No improvement
+- I enjoy cooking for my family.
+- Learning a language takes patience.
+- Reading books improves vocabulary.
 
-**Answer: (D).** *Avoid* takes a gerund directly. We don't need *to* or *from*.
+A useful clue is to see whether the complete -ing phrase can be replaced by a noun or pronoun without changing the basic structure.
 
-> **Question 5:** Find the part with an error.
->
-> (A) Being a public holiday, / (B) all the shops in our area / (C) were closed. / (D) No error
+For example:
 
-**Answer: (A).** The shops weren't a public holiday. The phrase needs its own subject: *It being a public holiday*.
+- Learning English requires practice.
+- It requires practice.
 
-## Your Time Plan in the Exam
+This is a useful identification technique, although it is not a complete test for every grammatical construction.
 
-Treat 20 to 30 seconds as a practice target for a direct -ing question. It isn't an official limit, and harder sentences may need longer.
+Step 3: Check Whether It Follows a Preposition
 
-- First, read the whole sentence.
-- Next, check prepositions and verbs that demand a particular form.
-- Then, match any opening phrase with its subject.
-- Finally, read your chosen option back into the sentence.
+A gerund commonly follows a preposition.
 
-If you're still stuck, mark it for review if the test allows, and move on.
+Examples:
 
-### A Harder Case Study
+- He left without speaking.
+- She is interested in joining the course.
+- They succeeded by working hard.
+- Before leaving, close the door.
 
-Study this sentence:
+Pay special attention to expressions in which to functions as a preposition.
 
-*Seeing the rising water, the villagers began moving their belongings, fearing that waiting any longer would be risky.*
+Examples:
 
-It looks crowded, doesn't it? Take one word at a time.
+- Look forward to meeting.
+- Be used to working.
+- Be accustomed to living.
+- Object to paying.
 
-- **Seeing** is a participle. It tells us about the villagers.
-- **Rising** is a participle. It describes the water.
-- **Moving** is a gerund. With its object, it completes *began*.
-- **Fearing** is a participle. It also refers to the villagers.
-- **Waiting** is a gerund. It is the subject of *would be risky*.
+Important distinction:
 
-What about *belongings*? It's simply a plural noun here. This is why you should analyse the job of each word instead of giving the whole sentence one label.
+- I used to get up early. (Past habit: used to + base verb)
+- I am used to getting up early. (Accustomed to: used to + gerund)
 
-## Your 7-Day Practice Plan
+For additional practice, read "Preposition Error Spotting for SSC and Banking Exams" (https://bkandekar.github.io/ZeroErrorEnglishPro/blog/preposition-error-spotting-ssc-cgl-bank-exams/).
 
-| Day | Focus | Task |
-|---|---|---|
-| 1 | Basic difference | Write 10 pairs using the same -ing word. |
-| 2 | Noun jobs | Mark gerunds as subjects, objects or complements. |
-| 3 | Prepositions | Make sentences with *to, without, at* and *before*. |
-| 4 | Participles | Underline the word each participle describes. |
-| 5 | Dangling phrases | Correct 10 faulty openings. |
-| 6 | Three forms | Compare gerunds, infinitives and participles. |
-| 7 | Mixed test | Solve a timed set and review every error. |
+Step 4: Check Whether It Describes a Noun
 
-Keep a small error notebook. Write the wrong sentence, the correction and the reason. On Day 7, mix in questions on [third and mixed conditionals](https://bkandekar.github.io/ZeroErrorEnglishPro/blog/conditionals-third-vs-mixed-exam-rules/) so you don't know in advance which rule each question tests.
+If the -ing form describes a noun or pronoun, it generally functions as a present participle.
 
-## Expert Tips
+Examples:
 
-**Label the job, then the name.** First say, "This is a subject" or "This describes a boy." The grammar label becomes much easier after that.
+- A sleeping child.
+- Boiling water.
+- A running horse.
+- The girl standing outside.
 
-**Learn verbs in short sentences.** *Avoid making noise* is easier to remember than a bare list.
+Some expressions, such as sleeping bag, swimming pool, walking stick and waiting room, are more precisely noun modifiers that identify a type or purpose. Do not automatically classify every such expression as an ordinary gerund.
 
-**Make contrast pairs.** Write *His job is teaching* beside *He is teaching*. Seeing them together trains your eye.
+Step 5: Check the Subject of an Introductory Participial Phrase
 
-**Don't remove every "being".** It isn't automatically wrong. *He dislikes being interrupted* is perfectly correct.
+An introductory participle phrase should clearly refer to the subject of the main clause.
 
-**Use sound as a clue, not proof.** A familiar sentence can still contain an error. Can you give a grammatical reason for your answer?
+Incorrect:
 
-**Notice complete and ongoing actions.** *I saw him cross the road* suggests you saw the whole crossing. *I saw him crossing the road* shows it in progress.
+- Walking across the field, a snake bit him.
 
-## FAQ
+The sentence incorrectly suggests that the snake was walking across the field.
 
-### What is the main difference between a gerund and a present participle?
+Correct:
 
-A gerund works as a noun. A present participle describes something or helps form a verb phrase. Both can end in -ing, so you must check their job in the sentence.
+- Walking across the field, he was bitten by a snake.
+- While he was walking across the field, a snake bit him.
 
-### Can the same word be both a gerund and a participle?
+Another example:
 
-Yes, in different sentences. *Dancing* is a gerund in *Dancing makes her happy*. It is a present participle in *She is dancing on the stage*.
+- Entering the room, she switched on the light.
 
-### Is every -ing word after "is" a participle?
+Here, she is the person entering the room.
 
-No. In *The baby is sleeping*, *sleeping* is a participle. In *His favourite pastime is sleeping*, it is a gerund because it names the pastime.
+Step 6: Examine the Word Before the -ing Form
 
-### Can a gerund take an object?
+The word before the -ing form can provide a useful clue.
 
-Yes. It still has some features of a verb. In *Writing letters relaxes me*, *letters* is the object of *writing*, while the whole phrase is the subject of *relaxes*.
+Compare:
 
-### Is "swimming" in "swimming pool" a gerund?
+- I saw him running. (Present participle)
+- I appreciate his helping us. (Gerund)
 
-Yes, in traditional grammar it is. The phrase means a pool for swimming. It doesn't mean that the pool itself swims.
+A possessive form such as his can be used before a gerund, particularly in formal English when the action itself is emphasised.
 
-### Which is correct, "my going" or "me going"?
+However, objective forms such as him and them are also common in modern English.
 
-Both patterns occur in English. *My going* is preferred in formal writing when you're talking about the action. Exam questions based on traditional grammar often expect the possessive form.
+Examples:
 
-## Final Word
+- His arriving late annoyed the manager.
+- I saw him crossing the road.
+- We watched them playing football.
 
-Don't let the ending decide your answer. Ask what the word names, what it describes and who performs the action. Those checks will solve most confusion between gerunds and participles.
+Do not automatically treat every object + -ing construction as a gerund.
 
-Now take five sentences from today's reading and label every -ing form. For further study, keep [Gerund vs Infinitive vs Present Participle](https://link.amazon/B04oGCCTZ) on your revision list. Start with one sentence and explain your answer aloud. You've got this!
+Common Examination Traps
+
+Trap 1: Incorrect Introductory Participial Phrase
+
+Incorrect:
+
+- Being a Sunday, the office was closed.
+
+The introductory phrase is not correctly attached to the subject the office.
+
+Better:
+
+- It being a Sunday, the office was closed.
+- As it was Sunday, the office was closed.
+
+Correct:
+
+- Being a doctor, she understood the patient's problem.
+
+Here, being a doctor refers to she.
+
+Trap 2: Verbs Commonly Followed by Gerunds
+
+Some verbs are commonly followed by gerunds.
+
+Verb| Correct Example
+Enjoy| She enjoys reading.
+Avoid| He avoided answering.
+Finish| They finished working.
+Mind| Would you mind waiting?
+Suggest| She suggested taking a break.
+Practise| He practises speaking English.
+Deny| He denied making the mistake.
+Keep| Keep practising regularly.
+
+Incorrect:
+
+- He suggested to take a break.
+
+Correct:
+
+- He suggested taking a break.
+
+Trap 3: Stop, Remember and Try
+
+Some verbs change meaning depending on whether they are followed by a gerund or an infinitive.
+
+Stop
+
+- He stopped smoking. (He gave up smoking.)
+- He stopped to smoke. (He stopped another activity in order to smoke.)
+
+Remember
+
+- I remember locking the door. (I have a memory of doing it.)
+- Remember to lock the door. (Do not forget to do it.)
+
+Try
+
+- Try opening the window. (Test this as a possible solution.)
+- Try to open the window. (Make an effort to open it.)
+
+Trap 4: Stative Verbs
+
+Some verbs generally do not take continuous forms when they express a state.
+
+Incorrect:
+
+- I am knowing him.
+
+Correct:
+
+- I know him.
+
+However, the same verb may take a continuous form when it expresses an action.
+
+Example:
+
+- I am having lunch.
+
+Here, having expresses an activity.
+
+Trap 5: Every Word Ending in -ing Is Not a Verb
+
+Some words end in -ing but are ordinary nouns.
+
+Examples:
+
+- King
+- Ring
+- Morning
+- Building
+
+In the sentence This is a tall building, the word building is a noun.
+
+Solved SSC CGL and Banking Pattern Questions
+
+The following are original practice questions based on common competitive-examination grammar patterns. They are not presented as official previous-year questions.
+
+Question 1: Find the Error
+
+I am looking forward (A) / to meet your parents (B) / next Sunday (C) / No error (D).
+
+Answer: B – to meet
+
+Explanation:
+
+The expression look forward to is followed by a noun or gerund because to functions as a preposition in this expression.
+
+Incorrect:
+
+- I am looking forward to meet your parents.
+
+Correct:
+
+- I am looking forward to meeting your parents next Sunday.
+
+Question 2: Choose the Correct Sentence
+
+Walking across the field, a snake bit him.
+
+A. Walking across the field, he was bitten by a snake.
+
+B. Walking across the field, a snake was seen by him.
+
+C. Walking across the field, the snake bit him.
+
+D. No improvement.
+
+Answer: A
+
+Explanation:
+
+The introductory participle phrase must refer to the subject of the main clause.
+
+In option A, he is the person walking across the field. Therefore, the sentence is grammatically correct.
+
+Question 3: Identify the Gerund
+
+Choose the sentence containing a gerund.
+
+A. The crying child needs attention.
+
+B. She was crying loudly.
+
+C. Crying will not solve the problem.
+
+D. I heard the baby crying.
+
+Answer: C
+
+Explanation:
+
+In option C, crying functions as the subject of the sentence. It names an activity and is traditionally classified as a gerund.
+
+In option A, crying describes the child. In option B, it forms part of a continuous verb phrase. In option D, it describes the action performed by the baby.
+
+Question 4: Choose the Correct Sentence
+
+A. He avoids to travel at night.
+
+B. He avoids travel at night.
+
+C. He avoids travelling at night.
+
+D. He avoids travelled at night.
+
+Answer: C
+
+Explanation:
+
+The verb avoid is followed by a gerund in standard English.
+
+Correct sentence:
+
+- He avoids travelling at night.
+
+Question 5: Find the Error
+
+Being a public holiday (A) / all shops (B) / were closed (C) / No error (D).
+
+Answer: A
+
+Explanation:
+
+The introductory phrase does not correctly refer to the subject all shops.
+
+Better constructions:
+
+- It being a public holiday, all shops were closed.
+- As it was a public holiday, all shops were closed.
+
+Question 6: Choose the Correct Option
+
+She is interested in ______ English grammar.
+
+A. learn
+
+B. to learn
+
+C. learning
+
+D. learned
+
+Answer: C – learning
+
+Explanation:
+
+The word in is a preposition. A gerund follows it in this construction.
+
+Correct sentence:
+
+- She is interested in learning English grammar.
+
+Question 7: Identify the Present Participle
+
+Which sentence contains a present participle used in a continuous tense?
+
+A. Reading improves knowledge.
+
+B. She is reading a newspaper.
+
+C. His reading is impressive.
+
+D. Reading books is useful.
+
+Answer: B
+
+Explanation:
+
+In option B, reading forms part of the present continuous verb phrase is reading.
+
+In the other examples, reading functions as a noun or is traditionally treated as a gerund.
+
+Case Study: Identify the Different -ing Forms
+
+Read the following sentence carefully:
+
+"Seeing the rising water, the villagers began moving their belongings, fearing that waiting any longer would be risky."
+
+Now examine each -ing form.
+
+-ing Form| Grammatical Function
+Seeing| Present participle referring to the villagers
+Rising| Present participle describing the water
+Moving| -ing complement of began; traditionally treated as a gerund in exam grammar
+Fearing| Present participle referring to the villagers
+Waiting| Gerund phrase functioning as the subject of would be risky
+
+This example demonstrates why identifying the function of an -ing form is more important than simply recognising its spelling.
+
+Expert Tips for Competitive Examinations
+
+Tip 1: Identify the Function First
+
+Never decide that a word is a gerund merely because it ends in -ing.
+
+Ask yourself:
+
+- Does it function as a noun?
+- Does it describe a noun?
+- Does it form part of a continuous verb phrase?
+
+Tip 2: Learn Verbs With Their Correct Patterns
+
+Memorise common combinations rather than learning isolated words.
+
+Examples:
+
+- Enjoy doing.
+- Avoid doing.
+- Suggest doing.
+- Decide to do.
+- Want to do.
+- Hope to do.
+
+Tip 3: Practise Contrastive Examples
+
+Compare these sentences:
+
+- His job is teaching. (Traditionally treated as a gerund.)
+- He is teaching English. (Present participle.)
+
+The spelling is identical, but the grammatical functions differ.
+
+Tip 4: Do Not Reject Every Sentence Beginning With Being
+
+Compare:
+
+- Being tired, he went to bed early. (Correct)
+- Being a Sunday, the office was closed. (Misattached introductory phrase)
+
+Always check the relationship between the introductory phrase and the main subject.
+
+Tip 5: Understand Perception Verbs
+
+Compare:
+
+- I saw him crossing the road.
+- I saw him cross the road.
+
+The first presents the action as ongoing. The second presents the action as a complete event.
+
+Seven-Day Practice Plan
+
+Follow this practical revision plan to strengthen your understanding.
+
+Day 1: Understand the Basic Difference
+
+- Learn the definition of a gerund.
+- Learn the definition of a present participle.
+- Identify 20 examples.
+- Write five original sentences using each form.
+
+Day 2: Practise Gerund Functions
+
+Focus on:
+
+- Gerund as subject.
+- Gerund as object.
+- Gerund after prepositions.
+- Gerund as subject complement.
+
+Day 3: Revise Preposition + Gerund
+
+Practise these expressions:
+
+- Interested in doing.
+- Good at speaking.
+- Without saying.
+- Look forward to meeting.
+- Accustomed to working.
+
+Day 4: Practise Present Participles
+
+Study:
+
+- Continuous tenses.
+- Participles as adjectives.
+- Participial phrases after nouns.
+- Introductory participle phrases.
+
+Day 5: Identify Dangling Participles
+
+Find and correct sentences in which the introductory participle phrase does not refer to the correct subject.
+
+Day 6: Revise Gerunds, Infinitives and Participles
+
+Practise mixed questions involving:
+
+- Gerunds.
+- Infinitives.
+- Present participles.
+- Verb patterns.
+- Prepositions.
+
+Day 7: Take a Self-Test
+
+- Solve 25 mixed grammar questions.
+- Review every incorrect answer.
+- Write down five difficult examples.
+- Revise the rules that caused confusion.
+
+For additional grammar revision, practise "Subject-Verb Agreement Tricks and Shortcut Rules" (https://bkandekar.github.io/ZeroErrorEnglishPro/blog/subject-verb-agreement-tricks-shortcut-rules-10-seconds/).
+
+Frequently Asked Questions
+
+Q1. What is the main difference between a gerund and a present participle?
+
+A gerund functions as a noun, while a present participle functions as an adjective or as part of a continuous verb phrase.
+
+Examples:
+
+- Swimming is good exercise. (Gerund)
+- The boy is swimming. (Present participle)
+
+Q2. Can the same -ing word be both a gerund and a present participle?
+
+Yes. Its grammatical function depends on how it is used in the sentence.
+
+Examples:
+
+- Reading improves knowledge. (Gerund)
+- She is reading a book. (Present participle)
+
+Q3. Is every -ing form after is a present participle?
+
+No.
+
+Examples:
+
+- She is dancing. (Present participle)
+- Her hobby is dancing. (Traditionally treated as a gerund)
+
+You must examine the function of the -ing form rather than relying only on the helping verb.
+
+Q4. Can a gerund take an object?
+
+Yes. A gerund comes from a verb and can retain the ability to take an object.
+
+Example:
+
+- Writing letters relaxes me.
+
+Here, writing letters is the gerund phrase, and letters is its object.
+
+Q5. Is swimming in swimming pool a gerund?
+
+In traditional school grammar, some such expressions are described as gerund modifiers. More precisely, swimming functions as a noun modifier identifying the type or purpose of the pool.
+
+Q6. Which is correct: my going or me going?
+
+Both constructions occur in English.
+
+Examples:
+
+- My going there surprised everyone.
+- I do not mind him coming late.
+
+The possessive form is often preferred in formal English when the action itself is emphasised. The objective form is also common, especially in informal usage.
+
+Q7. How can I identify a gerund quickly in an examination?
+
+First, check whether the -ing form functions as a noun. Look for its role as a subject, object or complement. Also check whether it follows a preposition.
+
+Remember that these are identification clues, not a substitute for examining the complete sentence.
+
+Final Word
+
+The difference between a gerund and a present participle becomes much easier when you focus on grammatical function instead of the -ing ending.
+
+Remember these three important points:
+
+1. Noun function: Traditionally called a gerund.
+2. Describing a noun: Present participle.
+3. Continuous verb phrase: Present participle.
+
+Do not depend only on memorised definitions. Practise identifying the function of -ing forms in complete sentences.
+
+With regular practice, you can improve your accuracy in error spotting, sentence improvement and other competitive-examination grammar questions.
+
+Keep learning. Keep practising. Aim for Zero Errors!
+
+#GrammarWithBalu #ZeroErrorEnglishPro #EnglishGrammar #SSCPreparation
