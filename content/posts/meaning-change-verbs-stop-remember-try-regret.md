@@ -7,7 +7,7 @@ publishDate: "2026-12-31"
 category: "Gerunds and Infinitives"
 readingTime: "13 min read"
 difficulty: "Advanced"
-bookId: 0
+bookId: 6
 formula: "Same verb + verb-ing or to + verb = two different meanings"
 ---
 
