@@ -9,7 +9,7 @@ on:
       - 'content/posts/**'
       - '.github/workflows/**'
   schedule:
-    - cron: '35 18 * * *'   # रोज रात्री 12:05 IST
+        - cron: '*/15 * * * *'    # every hour (GitHub delays scheduled runs; hourly makes publishing reliable)
   workflow_dispatch:
 
 permissions:
