@@ -1,7 +1,7 @@
 ---
 title: "Third Conditionals vs Mixed Conditionals: Eliminating Guesswork"
 description: "Third conditional vs mixed conditional explained with a simple time test, wrong-right tables, and five practice questions for SSC CGL and Bank exams."
-slug: "conditionals-third-vs-mixed-exam-rules"
+slug: "third-vs-mixed-conditionals-eliminating-guesswork"
 status: "published"
 publishDate: "2027-01-01"
 category: "Conditionals"
